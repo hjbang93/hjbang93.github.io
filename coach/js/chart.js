@@ -4,7 +4,7 @@ const s = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); f
 
 /** Single-series line over dates. points: [{date, value}] sorted. The lists beside it carry the same numbers. */
 export function lineChart(points, unit, label) {
-  const W = 640, H = 220, L = 44, R = 56, T = 16, B = 30;
+  const W = 640, H = 220, L = 44, R = 92, T = 16, B = 30;
   const xs = points.map(p => +new Date(p.date)), ys = points.map(p => p.value);
   const step = [0.5, 1, 2, 5, 10, 20, 50, 100, 200].find(k => (Math.max(...ys) - Math.min(...ys)) / k <= 4) || 500;
   const lo = Math.floor(Math.min(...ys) / step) * step;
